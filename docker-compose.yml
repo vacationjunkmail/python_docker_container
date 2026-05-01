@@ -1,0 +1,15 @@
+services:
+  python-env:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: python-env
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./scripts:/app
+    networks:
+      - kafka-net
+networks:
+  kafka-net:
+    external: true
