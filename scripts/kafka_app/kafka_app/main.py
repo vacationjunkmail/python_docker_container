@@ -25,7 +25,7 @@ def main():
     elif args.consume:
         consume(topic, auth_results.admin)
     elif args.producer_cli:
-        producer_cli(topic, args.producer_cli)
+        producer_cli(topic, args.producer_cli, auth_results.admin)
     elif args.producer_stream:
         producer_stream(topic)
 

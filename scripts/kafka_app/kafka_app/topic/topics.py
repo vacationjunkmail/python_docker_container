@@ -80,7 +80,11 @@ def consume (topic: str, admin):
     for msg in consumer:
         print(f"{msg.value.decode()}", flush=True)
 
-def producer_cli(topic: str, msg: str):
+def producer_cli(topic: str, msg: str, admin):
+    topic_check = ensure_topic(topic, admin)
+    if not topic_check.created:
+        print(topic_check.message)
+        return ""
     print(f"{topic}:{msg}")
     producer = KafkaProducer(
         bootstrap_servers=constants.BOOTSTRAP_SERVERS,

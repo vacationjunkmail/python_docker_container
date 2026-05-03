@@ -17,7 +17,7 @@ echo "Bringing down ${CONTAINER}"
 docker compose down -v
 echo "removing ${CONTAINER} image"
 docker rmi python-env
-echo "building ${CONTAINERg}"
+echo "building ${CONTAINER}"
 docker compose build --no-cache
 echo "starting ${CONTAINER}"
 docker compose up -d
